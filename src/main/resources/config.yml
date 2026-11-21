@@ -1,0 +1,176 @@
+# Настройки кастомных предметов.
+# material — реальный тип предмета, отображаемый через F3+H (например COMPASS).
+# model-material — исходный материал модели в ресурспаке (например WOODEN_HOE).
+# custom-model-data — либо идентификатор модели namespace:model, либо строковое
+# значение для выбора модели из model-material. Готовый namespace:model имеет приоритет.
+# stackable: false — максимум один предмет в слоте; true — обычный лимит material.
+# Настройки применяются к новым предметам; существующие нужно выдать заново.
+# Поддерживаются MiniMessage-теги: <yellow>, <gray>, <bold>, <gradient:red:blue>.
+# Старые цветовые коды через & тоже поддерживаются: &e, &7, &l.
+# Сообщения гаечного ключа в Action Bar. Плейсхолдеры: {property}, {value}.
+wrench:
+  left-click-cooldown-ms: 150
+  action-bar:
+    property-selected: "<white><i:false>Свойство: <aqua>{property}"
+    property-changed: "<white><I:false>{property}: <aqua>{value}"
+
+improved-stonecutter:
+  # Количество предметов на выходе из добавленных рецептов камнереза (1–64).
+  output-amount: 1
+
+# Координаты при удержании навигатора в основной или второй руке.
+# Плейсхолдеры: {x}, {y}, {z}, {chunk-x}, {chunk-z}.
+navigator:
+  action-bar: "<white>Координаты: <green>[{x}, {y}, {z}]<gray> | <white>Чанк: <green>[{chunk-x}, {chunk-z}]"
+
+items:
+  navigator:
+    material: COMPASS
+    stackable: false
+    model-material: WOODEN_HOE
+    # Модель namespace:model или строковый CustomModelData, как у остальных предметов.
+    # После изменения модели выдайте новый предмет.
+    custom-model-data: "coordinator"
+    name: "<green><i:false>Координатор"
+    lore:
+      - "<gray><i:false>Показывает координаты и координаты чанка"
+      - "<gray><i:false>Держите в основной или второй руке"
+    durability: 0
+
+  block_wrench:
+    material: STICK
+    stackable: false
+    model-material: WOODEN_HOE
+    custom-model-data: "jbt:wrench"
+    name: "<white><i:false>Гаечный ключ"
+    durability: 5000
+
+  grass_starter:
+    material: WOODEN_HOE
+    stackable: false
+    model-material: WOODEN_HOE
+    custom-model-data: "jbt:grass_starter"
+    name: "<green>Травяное удобрение"
+    lore:
+      - "<gray>ПКМ — изменить тип почвы"
+    durability: 10
+
+  experience_flask:
+    material: WOODEN_HOE
+    stackable: false
+    model-material: WOODEN_HOE
+    custom-model-data: "jbt:experience_flask_0"
+    # Модели выбираются по общему количеству опыта в баночке.
+    # Список должен быть упорядочен от меньшего порога к большему.
+    filled-models:
+      - min-experience: 0
+        custom-model-data: "jbt:experience_flask_0"
+      - min-experience: 100
+        custom-model-data: "jbt:experience_flask_1"
+      - min-experience: 500
+        custom-model-data: "jbt:experience_flask_2"
+      - min-experience: 1000
+        custom-model-data: "jbt:experience_flask_3"
+    name: "<light_purple>Колба для опыта"
+    lore:
+      - "<gray>ПКМ — наполнить опытом"
+    durability: 0
+
+  hardhat:
+    material: WOODEN_HOE
+    stackable: false
+    model-material: WOODEN_HOE
+    custom-model-data: "jbt:hardhat"
+    name: "<yellow>Каска"
+    lore:
+      - "<gray>Увеличивает дальность взаимодействия"
+    durability: 0
+
+  soul_scythe:
+    material: WOODEN_HOE
+    stackable: false
+    model-material: WOODEN_HOE
+    custom-model-data: "soul_reaper_scythe"
+    name: "<aqua>Коса душ"
+    lore:
+      - "<gray>Убийства заряжают косу душами"
+      - "<dark_aqua>Души: <aqua>0<dark_aqua>/6"
+      - "<gray>ПКМ — выпустить накопленную энергию"
+    durability: 750
+
+  petrified_heart:
+    material: WOODEN_HOE
+    stackable: false
+    model-material: WOODEN_HOE
+    custom-model-data: "stone_heart_on"
+    name: "<gray>Окаменевшее сердце"
+    lore:
+      - "<gray>Спасает от смертельного урона"
+      - "<gray>Удерживайте ПКМ для зарядки: 30 секунд"
+    durability: 0
+
+  count_head:
+    material: WOODEN_HOE
+    stackable: false
+    model-material: WOODEN_HOE
+    custom-model-data: "grapf_head"
+    name: "<gold>Голова графа"
+    lore:
+      - "<gray>ПКМ по блоку — разместить светящуюся декорацию"
+    durability: 0
+
+  combat_guitar:
+    material: WOODEN_HOE
+    stackable: false
+    model-material: WOODEN_HOE
+    custom-model-data: "bguitar"
+    name: "<light_purple>Боевая гитара"
+    lore:
+      - "<gray>ПКМ — выпустить пять нот"
+    durability: 250
+
+soul-scythe:
+  # Максимум душ на одном экземпляре косы.
+  max-souls: 6
+  range: 30
+  damage-per-soul: 4
+  cooldown-ticks: 30
+  # Доступные плейсхолдеры: {souls}, {max-souls}.
+  action-bar: "<aqua>Души: <white>{souls}<dark_aqua>/{max-souls}"
+  # Это описание заменяет стандартный lore косы после первого убийства или использования.
+  # Доступные плейсхолдеры: {souls}, {max-souls}.
+  lore:
+    - "<gray>Убийства заряжают косу душами"
+    - "<dark_aqua>Души: <aqua>{souls}<dark_aqua>/{max-souls}"
+    - "<gray>ПКМ — выпустить накопленную энергию"
+  effects:
+    sound: true
+    particles: true
+
+petrified-heart:
+  # Время удержания ПКМ для полной зарядки, в тиках (20 тиков = 1 секунда).
+  charge-time: 600
+  # Эффект замедления во время зарядки.
+  slowness-amplifier: 0
+  # Скорость передвижения оставлена для совместимости со старыми конфигами.
+  charge-walk-speed: 0.02
+
+guitar:
+  cooldown-ticks: 14
+  damage: 6
+  projectiles:
+    # Количество нот в последовательных волнах.
+    waves: [1, 3, 5]
+    wave-delay-ticks: 3
+    life-ticks: 25
+    speed: 0.5
+    lane-spacing: 1.0
+  particles:
+    type: NOTE
+    count: 2
+    spread: 0.25
+    extra: 1.0
+  sounds:
+    sound: "block.note_block.guitar"
+    volume: 1.0
+    pitches: [1.0, 1.08, 1.16]

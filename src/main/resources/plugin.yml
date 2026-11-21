@@ -1,0 +1,20 @@
+name: Mechanics
+version: '${version}'
+
+main: VLADMIX90.mechanics.Mechanics
+api-version: '1.21.7'
+load: POSTWORLD
+
+commands:
+  mechanics:
+    description: Управление плагином Mechanics
+    usage: /mechanics <reload|give <предмет> [игрок]>
+    permission: mechanics.reload
+
+permissions:
+  mechanics.reload:
+    description: Перезагрузка конфигурации Mechanics
+    default: op
+  mechanics.give:
+    description: Выдача предметов Mechanics
+    default: op

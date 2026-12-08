@@ -2,7 +2,11 @@ package VLADMIX90.mechanics.listener;
 
 import org.bukkit.Material;
 import org.bukkit.Server;
+import org.bukkit.block.Block;
 import org.bukkit.block.data.BlockData;
+import org.bukkit.block.data.type.TrapDoor;
+import org.bukkit.event.block.Action;
+import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.junit.jupiter.api.Test;
 
@@ -15,6 +19,26 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 class MechanicsListenerTest {
+    @Test
+    void cancelsOrdinaryRightClickOnIronTrapdoorWithoutChangingIt() throws Exception {
+        MechanicsListener listener = listener();
+        PlayerInteractEvent event = mock(PlayerInteractEvent.class);
+        Block trapdoor = mock(Block.class);
+        TrapDoor blockData = mock(TrapDoor.class);
+        when(event.getAction()).thenReturn(Action.RIGHT_CLICK_BLOCK);
+        when(event.getClickedBlock()).thenReturn(trapdoor);
+        when(trapdoor.getType()).thenReturn(Material.IRON_TRAPDOOR);
+        when(trapdoor.getBlockData()).thenReturn(blockData);
+        when(blockData.clone()).thenReturn(blockData);
+
+        Method method = MechanicsListener.class.getDeclaredMethod("toggleSpecialBlock", PlayerInteractEvent.class);
+        method.setAccessible(true);
+        method.invoke(listener, event);
+
+        verify(event).setCancelled(true);
+        verify(trapdoor, never()).setBlockData(any(BlockData.class), anyBoolean());
+    }
+
     @Test
     void excludesRedstoneAndDynamicPlantProperties() throws Exception {
         MechanicsListener listener = listener();

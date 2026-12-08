@@ -82,8 +82,6 @@ public final class MechanicsListener implements Listener {
         BlockData data = block.getBlockData().clone();
         if (block.getType() == Material.IRON_TRAPDOOR && data instanceof org.bukkit.block.data.type.TrapDoor trapDoor) {
             event.setCancelled(true);
-            trapDoor.setOpen(!trapDoor.isOpen());
-            block.setBlockData(data, true);
         } else if (data instanceof org.bukkit.block.data.type.Gate gate) {
             event.setCancelled(true);
             gate.setOpen(!gate.isOpen());
